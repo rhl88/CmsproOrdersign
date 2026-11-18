@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4facfe"/>
+      <stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 碗身 -->
+    <path d="M18 30 C18 30 16 44 32 44 C48 44 46 30 46 30"/>
+    <!-- 碗口椭圆 -->
+    <ellipse cx="32" cy="30" rx="14" ry="4"/>
+    <!-- 筷子 -->
+    <line x1="22" y1="18" x2="26" y2="40"/>
+    <line x1="28" y1="16" x2="30" y2="40"/>
+    <!-- 蒸汽 -->
+    <path d="M24 22 C24 18 28 18 28 22" opacity="0.8"/>
+    <path d="M32 20 C32 16 36 16 36 20" opacity="0.8"/>
+    <path d="M36 22 C36 18 40 18 40 22" opacity="0.8"/>
+    <!-- 对勾 -->
+    <path d="M38 34 L42 38 L50 26"/>
+  </g>
+</svg>

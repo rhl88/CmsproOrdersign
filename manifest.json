@@ -1,0 +1,202 @@
+{
+    "id": "cmspro.ordersign",
+    "name": "订餐签到",
+    "description": "订餐签到应用，支持早/午/晚餐签到，后台可配置签到时间窗口，支持手机端操作",
+    "version": "1.0.2",
+    "author": "CmsPro",
+    "icon": "fa fa-cutlery",
+    "type": "tool",
+    "require": {
+        "php": ">=8.3",
+        "cmspro": ">=5.0.0"
+    },
+    "dependencies": {
+        "app_ids": [],
+        "versions": []
+    },
+    "providers": [
+        "ServiceProvider"
+    ],
+    "install": "Install",
+    "menus": [
+        {
+            "title": "订餐签到",
+            "icon": "fa fa-cutlery",
+            "code": "admin_cmspro_ordersign",
+            "order": 210,
+            "children": [
+                {
+                    "title": "签到记录",
+                    "icon": "fa fa-list-alt",
+                    "path": "/admin/cmspro/ordersign/records",
+                    "code": "admin_cmspro_ordersign_records",
+                    "order": 1
+                },
+                {
+                    "title": "餐别设置",
+                    "icon": "fa fa-cog",
+                    "path": "/admin/cmspro/ordersign/meals",
+                    "code": "admin_cmspro_ordersign_meals",
+                    "order": 2
+                },
+                {
+                    "title": "统计报表",
+                    "icon": "fa fa-bar-chart",
+                    "path": "/admin/cmspro/ordersign/statistics",
+                    "code": "admin_cmspro_ordersign_statistics",
+                    "order": 3
+                }
+            ]
+        }
+    ],
+    "user_menus": [
+        {
+            "title": "订餐签到",
+            "icon": "fa fa-cutlery",
+            "code": "user_cmspro_ordersign",
+            "order": 210,
+            "children": [
+                {
+                    "title": "快速签到",
+                    "icon": "fa fa-check-circle",
+                    "path": "/user/cmspro/ordersign/checkin",
+                    "code": "user_cmspro_ordersign_checkin",
+                    "order": 1
+                },
+                {
+                    "title": "我的记录",
+                    "icon": "fa fa-history",
+                    "path": "/user/cmspro/ordersign/my-records",
+                    "code": "user_cmspro_ordersign_my_records",
+                    "order": 2
+                }
+            ]
+        }
+    ],
+    "config_groups": [
+        {
+            "name": "access_settings",
+            "title": "访问设置",
+            "items": [
+                {
+                    "name": "access_mode",
+                    "title": "访问模式",
+                    "type": "select",
+                    "value": "path",
+                    "options": [
+                        { "label": "路径前缀", "value": "path" },
+                        { "label": "子域名绑定", "value": "domain" }
+                    ],
+                    "tips": "路径前缀模式：通过 /user/cmspro/ordersign 访问（默认）；子域名模式：通过独立子域名访问"
+                },
+                {
+                    "name": "access_domain",
+                    "title": "绑定域名",
+                    "type": "text",
+                    "value": "",
+                    "tips": "子域名模式下生效，如 ordersign.example.com。需在 DNS 中添加解析"
+                },
+                {
+                    "name": "access_path",
+                    "title": "路径前缀",
+                    "type": "text",
+                    "value": "user/cmspro/ordersign",
+                    "tips": "路径前缀模式下生效，如设置为 user/cmspro/ordersign 则通过 /user/cmspro/ordersign 访问"
+                }
+            ]
+        },
+        {
+            "name": "meal_config",
+            "title": "餐别时间配置",
+            "items": [
+                {
+                    "name": "breakfast_start",
+                    "title": "早餐开始时间",
+                    "type": "text",
+                    "value": "07:00",
+                    "tips": "早餐签到开始时间，格式 HH:mm"
+                },
+                {
+                    "name": "breakfast_end",
+                    "title": "早餐结束时间",
+                    "type": "text",
+                    "value": "07:30",
+                    "tips": "早餐签到结束时间，格式 HH:mm"
+                },
+                {
+                    "name": "lunch_start",
+                    "title": "午餐开始时间",
+                    "type": "text",
+                    "value": "08:00",
+                    "tips": "午餐签到开始时间，格式 HH:mm"
+                },
+                {
+                    "name": "lunch_end",
+                    "title": "午餐结束时间",
+                    "type": "text",
+                    "value": "10:00",
+                    "tips": "午餐签到结束时间，格式 HH:mm"
+                },
+                {
+                    "name": "dinner_start",
+                    "title": "晚餐开始时间",
+                    "type": "text",
+                    "value": "14:00",
+                    "tips": "晚餐签到开始时间，格式 HH:mm"
+                },
+                {
+                    "name": "dinner_end",
+                    "title": "晚餐结束时间",
+                    "type": "text",
+                    "value": "17:00",
+                    "tips": "晚餐签到结束时间，格式 HH:mm"
+                }
+            ]
+        },
+        {
+            "name": "sign_config",
+            "title": "签到通用配置",
+            "items": [
+                {
+                    "name": "allow_cross_meal",
+                    "title": "允许跨餐别签到",
+                    "type": "switch",
+                    "value": "0",
+                    "tips": "开启后不在指定时间段也可签到，标记为对应餐别"
+                },
+                {
+                    "name": "require_password",
+                    "title": "签到需密码验证",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "开启后用户签到时需输入密码确认身份"
+                },
+                {
+                    "name": "keep_login_days",
+                    "title": "保持登录天数",
+                    "type": "number",
+                    "value": "999",
+                    "tips": "用户端保持登录状态的天数，0表示关闭此功能"
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "code": "cmspro.ordersign.record.view",
+            "name": "订餐签到-记录查看"
+        },
+        {
+            "code": "cmspro.ordersign.record.manage",
+            "name": "订餐签到-记录管理"
+        },
+        {
+            "code": "cmspro.ordersign.meal.manage",
+            "name": "订餐签到-餐别设置"
+        },
+        {
+            "code": "cmspro.ordersign.stat.view",
+            "name": "订餐签到-统计查看"
+        }
+    ],    "runtime_files": []
+}

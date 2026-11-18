@@ -1,0 +1,14 @@
+Tests/
+tests/
+.git/
+.env
+.env.local
+*.log
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+vendor/
+.idea/
+.vscode/
